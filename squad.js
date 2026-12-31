@@ -4,10 +4,10 @@ const Squad=(()=>{const box=document.getElementById('sq'),cv=document.getElement
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*x*(x*(x*6-15)+10)},mix=(a,b,k)=>a+(b-a)*k;
 
 /* ---------- words and streams ---------- */
-const CAP=[[.035,.19,'15 July 2024','DAGGE3R opens the lobby','Traveller Talk, episode 4. His podcast, his moustache, one empty seat.'],
-[.225,.37,'15 July 2024','HimiReZ takes the seat','The first time any of the three shows up in another’s stream title.'],
-[.405,.52,'6 October 2024','Then Enmity walks in','One Among Us lobby. For the first time, all three names are in it.'],
-[.545,.635,'January to April 2025','And something starts to click','Elden Ring for two of them, R.E.P.O. for another two. Now every pair has played together.'],
+const CAP=[[.035,.176,'15 July 2024','DAGGE3R opens the lobby','Traveller Talk, episode 4. His podcast, his moustache, one empty seat.'],
+[.225,.348,'15 July 2024','HimiReZ takes the seat','The first time any of the three shows up in another’s stream title.'],
+[.405,.494,'6 October 2024','Then Enmity walks in','One Among Us lobby. For the first time, all three names are in it.'],
+[.548,.635,'January to April 2025','And something starts to click','Elden Ring for two of them, R.E.P.O. for another two. Now every pair has played together.'],
 [.665,.755,'29 May 2025','Three channels. One squad.','“LATE NIGHT WITH BOYS.” Eight hours of Nightreign, and it never really stopped.']];
 const ST=[['z4SzVcbg93M','2024-07-15','The podcast'],['wYi2S2DkU3g','2024-10-06','Among Us'],['XoRbqSl4cgg','2025-01-31','Shadow of the Erdtree'],['OiaTiy1Egec','2025-04-14','R.E.P.O.'],['OS6gqFeNCgY','2025-05-29','Nightreign, night one'],['ZycVH3vWj8s','2025-07-09','PEAK'],['zwRyqMBsVAM','2025-10-10','Little Nightmares 3'],['1weUL4hLHe4','2025-10-27','RV There Yet'],['Y-QyLWq5ZmI','2026-01-06','Elden Ring Randomizer'],['yu37RiOwGYY','2026-02-17','Resident Evil'],['rvOu9kEYusg','2026-02-20','Reanimal'],['_O9rbHUGhdw','2026-06-21','Nightreign, Deep 5'],['nEOwjY0Wr6U','2026-07-04','Fears to Fathom'],['4kJnw8NzYc4','2026-07-19','Paddle Paddle Paddle'],['woptrf4wblQ','2026-08-02','Among Us, again'],['-XZksFaOgIo','2026-08-03','Palworld'],['eRJwuWJpjEQ','2026-09-14','The randomizer race'],['geSLnTA-y3o','2026-09-27','Soul-linked Elden Ring'],['FBRfUKfZq6M','2026-10-24','Apex Legends'],['QVy2hEMBD94','2026-12-08','Elden Ring in first person'],['ZWNRZWYUUgA','2026-12-30','Nightreign, Daybreak']].map(a=>{const n=NIGHTS.find(x=>x.d===a[1]&&Object.values(x.v).includes(a[0]))||NIGHTS.find(x=>x.d===a[1]);return{id:a[0],g:a[2],w:n.w,h:n.h,d:new Date(a[1]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}});
 const NM={H:'HimiReZ',E:'EnmityXD',D:'DAGGE3R'},who=w=>w.length===3?'All three of them':[...w].map(k=>NM[k]).join(' and ');
@@ -102,8 +102,8 @@ function pose(s,as){const u=Math.min(1,as*1.12),R0=.44*u+.02,X=.47*u,cy=as<.8?.3
  return{C:[[...d,r2],[...h,r2],[...E,r2]],a,F:a.map(x=>ss(.80,1,x)),G:[a[0],a[1],a[2]],K:mix(mix(.10,.42,ss(.52,.60,s)),.16,op)*u+.001,sec:cl_*(1-op)*9*ss(.60,.64,s),fl:cl((s-.640)/.075),B:ss(.66,.76,s),A:ss(.31,.345,s)*(1-ss(.60,.635,s)),Hl:ss(.485,.52,s)*(1-ss(.60,.635,s)),L:[cen[0],cen[1],mix(.45*u,.50*u,op)*mix(1,as<.8?.76:.66,far)]}}
 
 let q=Math.min(devicePixelRatio||1,small?1.5:1.35),slow=0,clock=3,hitN=0;
-function draw(s,dt,mx,my){const w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
- const as=w/h,o=pose(s,as);gl.viewport(0,0,w,h);gl.disable(gl.DEPTH_TEST);
+function draw(s,dt,mx,my,sh=[0,0]){const w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const as=w/h,o=pose(s,as);if(!calm){const p=sh[0]+sh[1];o.C[0][2]*=1+p*(.05+.035*Math.sin(clock*38));o.C[1][2]*=1+sh[1]*(.05+.035*Math.sin(clock*41+1));o.C[0][0]+=p*Math.sin(clock*61)*.006}gl.viewport(0,0,w,h);gl.disable(gl.DEPTH_TEST);
  const set=P=>{gl.useProgram(P.p);const f=(n,v)=>gl.uniform1f(P.u(n),v);gl.uniform2f(P.u('uR'),w,h);f('uT',clock);f('uS',s);f('uK',o.K);f('uSec',o.sec);f('uFl',o.fl);f('uB',o.B);f('uA',o.A);f('uHalo',o.Hl);gl.uniform3fv(P.u('uC'),o.C.flat());gl.uniform1fv(P.u('uF'),o.F);gl.uniform1fv(P.u('uG'),o.G);gl.uniform3fv(P.u('uCol'),COL.flat());gl.uniform2f(P.u('uM'),(mx*2-1)*as,1-my*2);gl.uniform3fv(P.u('uL'),o.L);['t0','t1','t2'].forEach((n,i)=>gl.uniform1i(P.u(n),i))};
  tex.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});
  set(P1);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,0,3);
@@ -118,12 +118,32 @@ function dom(s){CAP.forEach((c,i)=>{const v=ss(c[0],c[0]+.02,s)*(1-ss(c[1]-.02,c
   if(fi!==nowI){nowI=fi;const x=ST[fi];now.innerHTML=`<time>${x.d}</time><h2>${x.g}</h2><p>${who(x.w)}, ${x.h} hours</p>`}}
  const v=ss(.785,.81,s)*(1-out);now.style.opacity=v;now.style.visibility=v>.01?'visible':'hidden'}
 
-let sm=null,vis=false;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)load()},{rootMargin:'150% 0px'});io.observe(box);
+let sm=null,raw=null,vis=false;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)load()},{rootMargin:'150% 0px'});io.observe(box);
 const MK=[.15,.33,.485,.64];
+
+/* ---------- the talking part ---------- */
+/* v counts screens scrolled (x100). WARP slows the merge down while somebody is speaking. */
+const VT=1750,WARP=[[0,0],[184,.175],[324,.205],[471,.345],[990,.383],[1102,.49],[1222,.496],[1750,1]];
+const warp=v=>{for(let i=1;i<WARP.length;i++)if(v<=WARP[i][0]){const[a,p]=WARP[i-1],[b,q]=WARP[i];return p+(q-p)*(v-a)/(b-a)}return 1};
+const SAY=[['H',452,540,'Coming, coming! Why are you shouting?'],['D',530,625,'Where is Enmity?'],['H',610,700,'Late. Again.'],['D',690,785,'We start at 7. He starts at 10.'],['H',770,858,'Maybe the cat ate his alarm.'],['D',845,893,'Okay, together. Three, two, one…'],['E',1108,1225,'Sorry, sorry! I was charging.']];
+const YELL=[{a:192,b:318,c:392,w:['HIMES','H',9],col:['#ff9a52'],by:[0],to:1,f:'himesh.mp3',hi:'हिमेश!',en:'Himesh!'},{a:895,b:992,c:1062,w:['ENMIT','Y',8],col:['#ff9a52','#c893ff'],by:[0,1],to:2,f:'enmity.mp3',hi:'एनमिटी!',en:'Enmity!'}];
+const talk=document.getElementById('sqk');talk.innerHTML=YELL.map(y=>`<div class="yl" aria-hidden="true">${[...y.w[0]+y.w[1].repeat(y.w[2])].map((c,i,A)=>`<span style="color:${y.col[Math.floor(i/A.length*y.col.length)]};font-size:${(.72+.62*i/A.length).toFixed(2)}em">${c}</span>`).join('')}</div>`).join('')+'<i class="rg"></i>'.repeat(6)+SAY.map(l=>`<p class="bb${l[0]} bu">${l[3]}</p>`).join('');
+const yl=[...talk.querySelectorAll('.yl')],rg=[...talk.querySelectorAll('.rg')],bu=[...talk.querySelectorAll('.bu')],show=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
+const loudAt=v=>YELL.map(y=>ss(y.a,y.a+14,v)*(1-ss(y.b-6,y.b+8,v)));
+function chat(v,s,shout){const W=talk.clientWidth,H=talk.clientHeight,as=W/H,o=pose(s,as),px=c=>[(c[0]/as+1)/2*W,(1-c[1])/2*H,c[2]*H/2],P=o.C.map(px),ph=as<.8;
+ YELL.forEach((y,i)=>{const L=[...yl[i].children],on=ss(y.a,y.a+10,v),fly=ss(y.b,y.c,v),n=y.w[0].length+y.w[2]*cl((v-y.a-22)/(y.b-y.a-50)),to=P[y.to],bx=W/2,by=H*(ph?.66:.74);show(yl[i],v<y.a||v>y.c?0:1-ss(.8,1,fly));if(v<y.a||v>y.c)return;
+  const j=calm?0:shout[i]*W*.004;L.forEach((e,k)=>{const q=cl(n-k)*on;e.style.display=q>0?'':'none';e.style.transform=`translate(${(Math.sin(clock*47+k*2.1)*j).toFixed(1)}px,${(Math.cos(clock*53+k*1.7)*j).toFixed(1)}px) scale(${(.4+.6*q).toFixed(2)})`});
+  yl[i].style.transform=`translate(${mix(bx,to[0],fly*fly).toFixed(1)}px,${mix(by,to[1],fly).toFixed(1)}px) translate(-50%,-50%) rotate(${(-4-fly*20).toFixed(1)}deg) scale(${((1-fly*.94)*Math.min(1,W*.93/Math.max(1,yl[i].offsetWidth))).toFixed(3)})`});
+ rg.forEach((e,i)=>{const y=shout[1]>0?1:0,w=YELL[y].by[i<3?0:1],lv=shout[y];if(w===undefined||!lv||calm){show(e,0);return}const t=(clock*1.5+i/3)%1,c=P[w],R=c[2]*(1+t*.9);show(e,lv*(1-t)*.8);e.style.borderColor=YELL[y].col[i<3?0:1];e.style.transform=`translate(${(c[0]-R).toFixed(1)}px,${(c[1]-R).toFixed(1)}px)`;e.style.width=e.style.height=(R*2).toFixed(1)+'px'});
+ SAY.forEach((l,i)=>{const e=bu[i],k=ss(l[1],l[1]+14,v)*(1-ss(l[2]-10,l[2],v));show(e,k);if(k<=.01)return;const c=P[{D:0,H:1,E:2}[l[0]]],sc=.7+.3*k;
+  if(l[0]==='E')e.style.transform=`translate(${Math.min(c[0]+c[2]*1.02+14,W-e.offsetWidth-10).toFixed(1)}px,${(c[1]-e.offsetHeight/2).toFixed(1)}px) scale(${sc})`;
+  else{const w=e.offsetWidth;e.style.setProperty('--tx',(cl((c[0]-cl(c[0]-w/2,12,Math.max(12,W-w-12)))/w,.12,.88)*100).toFixed(1)+'%');e.style.transform=`translate(${cl(c[0]-w/2,12,Math.max(12,W-w-12)).toFixed(1)}px,${(c[1]+c[2]+(ph?18:22)).toFixed(1)}px) scale(${sc})`}})}
+let heard=[0,0];
 return{get lost(){return lost},
  /* returns true while the scene hides the world behind it */
- frame(dt,mx,my,chime){if(!vis){sm=null;return false}const b=box.getBoundingClientRect(),vh=innerHeight;if(b.top>vh||b.bottom<0){sm=null;return false}
-  const s=cl(-b.top/(b.height-vh));if(sm===null||Math.abs(s-sm)>.12)sm=s;else sm+=(s-sm)*(1-Math.exp(-dt*(calm?40:7)));if(!calm)clock+=dt;
+ frame(dt,mx,my,chime,say){if(!vis){sm=raw=null;return false}const b=box.getBoundingClientRect(),vh=innerHeight;if(b.top>vh||b.bottom<0){sm=raw=null;return false}
+  const s=cl(-b.top/(b.height-vh));if(raw===null||Math.abs(s-raw)>.12)raw=s;else raw+=(s-raw)*(1-Math.exp(-dt*(calm?40:7)));if(!calm)clock+=dt;
+  const v=raw*VT,sh=loudAt(v);sm=warp(v);YELL.forEach((y,i)=>{const h=v>y.a+8;if(h&&!heard[i]&&v<y.b&&say)say(y);heard[i]=h});
   const n=MK.filter(x=>sm>x).length;if(n>hitN&&chime)chime(n===4);hitN=n;
-  const f=ss(.002,.04,sm)*(1-ss(.972,1,sm));cv.style.opacity=lost?0:f;box.style.setProperty('--sh',f);dom(sm);if(ok===2&&!lost&&f>0)draw(sm,dt,mx,my);return ok===2&&!lost&&f>.995},
+  const f=ss(.002,.04,sm)*(1-ss(.972,1,sm));cv.style.opacity=lost?0:f;box.style.setProperty('--sh',f);dom(sm);chat(v,sm,sh);if(ok===2&&!lost&&f>0)draw(sm,dt,mx,my,sh);return ok===2&&!lost&&f>.995},
  pose}})();

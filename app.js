@@ -113,6 +113,8 @@ function music(x){try{if(x&&!ac)init();on=x;$('mu').classList.toggle('on',x);$('
  if(song&&song.ok){fade(x?1:0);return}if(song&&song.no||!x){synth(x);return}
  if(!song){song=new Audio('song.mp3');song.loop=true;if(web){song.g=ac.createGain();song.g.gain.value=0;ac.createMediaElementSource(song).connect(song.g);song.g.connect(vol)}else song.volume=loud();song.play().then(()=>{song.ok=1;ms.gain.setTargetAtTime(.5,ac.currentTime,.3);on?fade(1):song.pause()}).catch(()=>{song.no=1;if(on)synth(true)})}}catch(e){}}
 function duck(x){if(!on)return;if(song&&song.ok)fade(x?0:1);else if(ac)ms.gain.setTargetAtTime(x?0:.8,ac.currentTime,.3)}
+/* the two shouts, only while the sound is on. Put himesh.mp3 or enmity.mp3 (a real clip) beside index.html and it plays instead of the browser's own voice */
+function say(y){if(!on||!lv)return;const tts=()=>{try{const S=window.speechSynthesis;if(!S)return;const V=S.getVoices(),h=V.find(v=>/^hi/i.test(v.lang)),u=new SpeechSynthesisUtterance(h?y.hi:y.en);if(h)u.voice=h;u.lang=h?h.lang:'en-IN';u.rate=.62;u.pitch=.75;u.volume=Math.min(1,loud()*1.3);S.cancel();S.speak(u)}catch(e){}};if(y.no)return tts();const a=new Audio(y.f);a.volume=Math.min(1,loud()*1.3);a.play().catch(()=>{y.no=1;tts()})}
 /* the sound buttons: five steps, remembered on this device */
 let lv=4;try{const v=localStorage.getItem('daboys-sound');if(v!==null&&+v>=0&&+v<=5)lv=Math.round(+v)}catch(e){}
 function loud(){return Math.pow(lv/5,1.7)}
@@ -128,7 +130,7 @@ const run=n=>{requestAnimationFrame(run);if(document.hidden){last=n;return}const
  if(film){fy+=dt*innerHeight*(calm?.25:.30);scrollTo(0,fy);if(fy>document.documentElement.scrollHeight-innerHeight-4)setFilm(false)}
  const T=timeAt(scrollY);if(cur===null||calm||Math.abs(T-cur)>.6)cur=T;else cur+=(T-cur)*(1-Math.exp(-dt*5));
  px+=((mx/innerWidth-.5)-px)*.06;py+=((my/innerHeight-.5)-py)*.06;
- let hid=false;for(let i=0;i<SC.length;i++)try{if(SC[i].frame(dt,mx/innerWidth,my/innerHeight,chime))hid=true}catch(e){console.error(e);SC.splice(i--,1)}
+ let hid=false;for(let i=0;i<SC.length;i++)try{if(SC[i].frame(dt,mx/innerWidth,my/innerHeight,chime,say))hid=true}catch(e){console.error(e);SC.splice(i--,1)}
  if(W&&!W.dead()&&!hid){try{const sd=side(scrollY);sx+=((innerWidth>innerHeight*1.15?sd:0)-sx)*(1-Math.exp(-dt*3));W.frame(cur,dt,px,py,calm,sx);photo(cur,n)}catch(e){console.error(e);W=null;document.body.classList.add('flat');$('c').style.display='none'}}
  const k=Math.floor(cur);if(k!==wk){wk=k;js.forEach(b=>b.setAttribute('aria-current',+b.dataset.j===k));cu.className='HED'[k-1]||''}
  cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cu.style.transform=`translate(${cx}px,${cy}px) rotate(45deg)`;if(moved&&!touch)cu.style.opacity=.9;
