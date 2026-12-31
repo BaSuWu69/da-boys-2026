@@ -85,8 +85,8 @@ let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const V=[];
 const CH='01{}<>/*+=#%&@$;:()[]?!abcdefghijkmnoprstuvwxyzABDEFGHKLMNRSXZ27';
 const pt=(p,n,c,birth,cell,kind=0,u=0,v=0)=>V.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2],birth,cell,Math.floor(rnd()*64),kind,u,v);
 const HUE={D:[1,.52,.18],H:[.72,.44,1],E:[.30,.70,1]},mul=(c,k)=>c.map(x=>x*k),lerp=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k));
-const textMask=(t,w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let s=h*.92;do{x.font=`800 ${s}px Oxanium,"Arial Black",sans-serif`;s-=.5}while(x.measureText(t).width>w*.94);x.fillText(t,w/2,h*.54);const d=x.getImageData(0,0,w,h).data;return(u,v)=>d[(Math.min(h-1,Math.floor(v*h))*w+Math.min(w-1,Math.floor(u*w)))*4+3]/255};
-const CEL=small?.044:.034;
+const textMask=(t,w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let s=h*.92;do{x.font=`800 ${s}px Outfit,"Segoe UI",Arial,sans-serif`;s-=.5}while(x.measureText(t).width>w*.94);x.fillText(t,w/2,h*.54);const d=x.getImageData(0,0,w,h).data;return(u,v)=>d[(Math.min(h-1,Math.floor(v*h))*w+Math.min(w-1,Math.floor(u*w)))*4+3]/255};
+const CEL=small?.044:.038;
 const model=()=>{const G=CEL;
  // island
  const R0=1.95,edge=a=>R0*(1+.05*Math.sin(a*3+1)+.035*Math.sin(a*7));
@@ -97,7 +97,7 @@ const model=()=>{const G=CEL;
  const PF=[[.42,0],[.42,.82],[.60,.90],[.36,1.04],[.14,1.80],[.40,1.86],[.40,2.16],[-.42,2.16],[-.42,0]],Wd=.98;
  const inside=(z,y)=>{let c=false;for(let i=0,j=PF.length-1;i<PF.length;j=i++){const[a,b]=PF[i],[e,f]=PF[j];if((b>y)!==(f>y)&&z<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
  [['D',1.13,.10,-.36,'DAGGE3R',.13],['H',-1.13,.10,.36,'HimiReZ',.29],['E',0,-.42,0,'EnmityXD',.44]].forEach(([k,X,Z,rot,name,b0],mi)=>{const C=HUE[k],co=Math.cos(rot),si=Math.sin(rot),P=(x,y,z)=>[X+x*co+z*si,y,Z-x*si+z*co],Nn=(x,y,z)=>[x*co+z*si,y,-x*si+z*co],bt=y=>b0+.115*y/2.16;
-  for(let s=0;s<PF.length-1;s++){const[a,b]=PF[s],[e,f]=PF[s+1],l=Math.hypot(e-a,f-b),n=[0,(a-e)/l*-1*-1,(f-b)/l],scr=s===3,mar=s===5,g=scr?(small?.022:.0165):mar?(small?.026:.019):G,nx=Math.round(Wd/g),ny=Math.max(1,Math.round(l/g)),mask=mar?textMask(name,nx,ny):null;
+  for(let s=0;s<PF.length-1;s++){const[a,b]=PF[s],[e,f]=PF[s+1],l=Math.hypot(e-a,f-b),n=[0,(a-e)/l*-1*-1,(f-b)/l],scr=s===3,mar=s===5,g=scr?(small?.022:.018):mar?(small?.026:.019):G,nx=Math.round(Wd/g),ny=Math.max(1,Math.round(l/g)),mask=mar?textMask(name,nx,ny):null;
    for(let i=0;i<nx;i++)for(let j=0;j<=ny;j++){const u=(i+.5)/nx,v=j/ny,x=(u-.5)*Wd,y=mix(b,f,v),z=mix(a,e,v),n2=Nn(0,n[1],n[2]);let c=mul(C,.16),kd=0,U=0,Vv=0,off=0;
     if(scr){const bx=Math.abs(u-.5),in_=bx<.45&&v>.05&&v<.95;if(in_){kd=1+mi;U=(u-.05)/.90;Vv=(.95-v)/.90;c=C}else c=mul(C,.42)}
     else if(mar){const t=mask(u,1-v);kd=4;U=t>.4?1:0;c=t>.4?[1,.97,.9]:mul(C,.42)}
@@ -111,7 +111,7 @@ const model=()=>{const G=CEL;
   for(let i=0;i<70;i++){const t=Math.acos(1-2*(i+.5)/70),p=i*2.4,q=.058;pt(P(-.24+Math.sin(t)*Math.cos(p)*q,1.13+Math.cos(t)*q,.50+Math.sin(t)*Math.sin(p)*q),Nn(Math.sin(t)*Math.cos(p),Math.cos(t),Math.sin(t)*Math.sin(p)),C,bt(1.2),G*.8,4)}
   [[.05,.50],[.17,.52],[.29,.50],[.10,.43],[.22,.44],[.34,.43]].forEach(([x,z],i)=>{for(let q=0;q<9;q++){const A=q*2.4,r=.011*Math.sqrt(q)*1.2;pt(P(x+Math.cos(A)*r,1.0+(.52-z)*.55,z+Math.sin(A)*r),Nn(0,.9,.4),i%3===0?[1,.95,.8]:lerp(C,[1,1,1],.3),bt(1.2),G*.75,4)}});
   // cable: out of the machine, across the floor, braided over the edge, down to the plug
-  const from=P(0,.10,.44),J=[0,.07,1.62],lip=[0,.06,2.04],n=small?620:1050,ring=small?7:10,rr=.040;const at=u=>{const ph=u*30+mi*2.094,br=ss(.26,.40,u)*(1-ss(.95,1,u)*.6)*.082;let p;if(u<.32){const w=u/.32,q=1-w;const A=from,B=[from[0]*1.0,.05,from[2]+.75],D=[0,.05,1.15];p=[0,1,2].map(i=>q*q*q*A[i]+3*q*q*w*B[i]+3*q*w*w*D[i]+w*w*w*J[i])}else if(u<.42){const w=(u-.32)/.10;p=J.map((x,i)=>mix(x,lip[i],w))}else{const w=(u-.42)/.58;p=[Math.sin(w*4.2)*.30*(1-w),.06-w*2.36,2.04+Math.sin(Math.min(1,w*2.2)*1.57)*.16]}
+  const from=P(0,.10,.44),J=[0,.07,1.62],lip=[0,.06,2.04],n=small?620:860,ring=small?7:10,rr=.040;const at=u=>{const ph=u*30+mi*2.094,br=ss(.26,.40,u)*(1-ss(.95,1,u)*.6)*.082;let p;if(u<.32){const w=u/.32,q=1-w;const A=from,B=[from[0]*1.0,.05,from[2]+.75],D=[0,.05,1.15];p=[0,1,2].map(i=>q*q*q*A[i]+3*q*q*w*B[i]+3*q*w*w*D[i]+w*w*w*J[i])}else if(u<.42){const w=(u-.32)/.10;p=J.map((x,i)=>mix(x,lip[i],w))}else{const w=(u-.42)/.58;p=[Math.sin(w*4.2)*.30*(1-w),.06-w*2.36,2.04+Math.sin(Math.min(1,w*2.2)*1.57)*.16]}
    return[p[0]+Math.cos(ph)*br,p[1]+(u<.42?Math.abs(Math.sin(ph))*br:0),p[2]+Math.sin(ph)*br]};
   for(let i=0;i<n;i++){const u=i/n,p=at(u),q=at(Math.min(1,u+.003)),d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...d)||1,T=d.map(x=>x/l),A=Math.abs(T[1])<.9?[T[2],0,-T[0]]:[0,-T[2],T[1]],la=Math.hypot(...A)||1,a1=A.map(x=>x/la),a2=[T[1]*a1[2]-T[2]*a1[1],T[2]*a1[0]-T[0]*a1[2],T[0]*a1[1]-T[1]*a1[0]];for(let j=0;j<ring;j++){const w=(j+(i&1)*.5)/ring*6.283,N=[0,1,2].map(m=>a1[m]*Math.cos(w)+a2[m]*Math.sin(w));pt(p.map((x,m)=>x+N[m]*rr),N,C,0,small?.030:.0225,5,u,mi)}}});
  // plug and the 2027 socket
@@ -134,7 +134,7 @@ void main(){vec3 p=aP,n=aN,c=aC;float cell=aA.y,g=aA.z,k=1.,fill=.24;int K=int(a
  k=clamp((uBd-aA.x)/.035,0.,1.);
  if(K==5){float u=aB.x,hg=smoothstep(.42,.75,u)*(1.-smoothstep(.86,1.,u));p.x+=sin(uT*1.1+u*9.)*.07*hg;p.z+=cos(uT*.9+u*7.)*.04*hg;k=clamp((uGr-u)*26.,0.,1.);k=u>=uGr?0.:max(k,.5);}
  if(K==8){k=step(.02,uGr);vec3 q=vec3(0,0,0);k*=smoothstep(.93,.97,uGr);}
- if(K==6){float i=floor(aB.x),f=fract(aB.x),y=fract(f+uT*.021),A=aB.y*6.2832+uT*.05,R=2.6+2.2*h1(i*3.1);float s=(.6+1.0*h1(i+5.))*smoothstep(0.,.12,y)*(1.-smoothstep(.85,1.,y));float w=uT*(.4+h1(i))+i;p.xz=mat2(cos(w),-sin(w),sin(w),cos(w))*p.xz;n.xz=mat2(cos(w),-sin(w),sin(w),cos(w))*n.xz;p=p*s+vec3(cos(A)*R,y*6.6-3.3,sin(A)*R*.55-1.1);cell*=s;k=uOn;fill=.45;}
+ if(K==6){float i=floor(aB.x),f=fract(aB.x),y=fract(f+uT*.021),A=aB.y*6.2832+uT*.05,R=2.6+2.2*h1(i*3.1);float s=(.6+1.0*h1(i+5.))*smoothstep(0.,.12,y)*(1.-smoothstep(.85,1.,y));float w=uT*(.4+h1(i))+i;p.xz=mat2(cos(w),-sin(w),sin(w),cos(w))*p.xz;n.xz=mat2(cos(w),-sin(w),sin(w),cos(w))*n.xz;p=p*s+vec3(cos(A)*R,y*6.6-3.3,-abs(sin(A))*R*.5-1.0);cell*=s;k=uOn;fill=.45;}
  else p.y+=bob;
  vec3 L=normalize(uE-p);float fc=dot(n,L);
  float lit=.62+1.05*max(0.,dot(n,normalize(vec3(-.35,.8,.55))));
@@ -166,7 +166,7 @@ void main(){vec4 s=texture(uA,v);vec2 p=(v*2.-1.)*vec2(uR.x/uR.y,1.)-uC*vec2(uR.
  vec3 c=mix(bg,s.rgb,s.a)+texture(uB,v).rgb*1.15;c=c/(1.+max(vec3(0),c-.85)*.5);o=vec4(c+(h(v*uR+uT)-.5)*.012,1);}`;
 const mk=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error('den '+gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('den '+gl.getProgramInfoLog(p));const u={};return{p,u:n=>n in u?u[n]:u[n]=gl.getUniformLocation(p,n)}};
 const load=async()=>{if(ok||lost)return;ok=1;try{gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw Error('no webgl2');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;box.classList.add('nogl')});
- PP=mk(VS,FS);PB=mk(QV,BS);PC=mk(QV,CS);if(document.fonts)await Promise.race([document.fonts.load('800 40px Oxanium'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+ PP=mk(VS,FS);PB=mk(QV,BS);PC=mk(QV,CS);if(document.fonts)await Promise.race([document.fonts.load('700 40px Outfit'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
  const d=model();count=d.length/15;V.length=0;vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);[3,3,3,4,2].reduce((o,n,i)=>(gl.enableVertexAttribArray(i),gl.vertexAttribPointer(i,n,gl.FLOAT,false,60,o),o+n*4),0);
  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,512);x.fillStyle='#fff';x.font='700 58px "SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace';x.textAlign='center';x.textBaseline='middle';for(let i=0;i<64;i++)x.fillText(CH[i%CH.length],i%8*64+32,(i>>3)*64+34);
  const up=(im)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};atlas=up(c);
@@ -184,7 +184,7 @@ function draw(s,dt,mx,my){const w=Math.round(cv.clientWidth*q),h=Math.round(cv.c
  gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,F1.w,F1.h);gl.bindFramebuffer(gl.FRAMEBUFFER,F1.f);L(PB,{uD:[1/F1.w,0],uTh:1});tx(PB,'uA',0,F0.t);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,F2.f);L(PB,{uD:[0,1/F1.h],uTh:0});tx(PB,'uA',0,F1.t);gl.drawArrays(gl.TRIANGLES,0,3);
  for(const[S,O,d]of[[F2,F1,[2.4/F1.w,0]],[F1,F2,[0,2.4/F1.h]]]){gl.bindFramebuffer(gl.FRAMEBUFFER,O.f);L(PB,{uD:d,uTh:0});tx(PB,'uA',0,S.t);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);L(PC,{uR:[w,h],uC:sh,uOn:on,uT:clock,uI:ss(.06,.2,s)});tx(PC,'uA',0,F0.t);tx(PC,'uB',1,F2.t);gl.drawArrays(gl.TRIANGLES,0,3);
- if(dt>.045){if(++slow>25&&q>.7){q*=.82;slow=0}}else slow=Math.max(0,slow-.5)}
+ if(dt>.024){if(++slow>14&&q>.75){q*=.84;slow=0}}else slow=Math.max(0,slow-.5)}
 
 const big=document.getElementById('dnb'),ti=document.getElementById('dnt');let sm=null,vis=false,hit=0;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)load()},{rootMargin:'200% 0px'});io.observe(box);
 return{frame(dt,mx,my,chime){if(!vis){sm=null;return false}const b=box.getBoundingClientRect(),vh=innerHeight;if(b.top>vh||b.bottom<0){sm=null;return false}
